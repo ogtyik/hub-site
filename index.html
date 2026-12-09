@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行情中樞 · 入口主頁</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230a0c10'/%3E%3Crect x='6' y='6' width='52' height='52' rx='6' fill='none' stroke='%23f5a623' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f5a623'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23f5a623' stroke-width='2' opacity='.55'/%3E%3Cline x1='32' y1='32' x2='46' y2='18' stroke='%23f5a623' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a0c10; --panel:#10141b; --panel2:#161c26; --line:#1e2530;
+  --text:#e8edf4; --muted:#8b94a1; --dim:#8a93a0;
+  --accent:#f5a623; --accent-dim:#8a6516; --on:#241d10;
+  --up:#2e9e6b; --down:#e05252; --blue:#4aa3df;
+  --mono:"Cascadia Code","Consolas","JetBrains Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;font-size:14px;
+  background-image:
+    radial-gradient(ellipse 1100px 420px at 30% -120px, rgba(245,166,35,.05), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(30,37,48,.35) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(30,37,48,.35) 39px 40px);
+}
+.num{font-variant-numeric:tabular-nums}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ===== 版面骨架 ===== */
+.shell{display:flex;height:100vh;overflow:hidden}
+
+/* ---- 左側导航 ---- */
+.rail{width:236px;flex:0 0 auto;display:flex;flex-direction:column;
+  background:var(--panel);border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.seal{width:42px;height:42px;flex:0 0 auto;border:2px solid var(--accent);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 14px rgba(245,166,35,.22)}
+.seal svg{display:block}
+.brand .t{min-width:0}
+.brand .t b{display:block;font-size:16px;font-weight:800;letter-spacing:.12em}
+.brand .t span{display:block;font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.18em;margin-top:2px}
+
+.navgroup{padding:14px 12px 4px}
+.navgroup .gh{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.16em;
+  text-transform:uppercase;padding:0 8px 8px}
+.nav{display:block;width:100%;text-align:left;position:relative;
+  padding:10px 12px 10px 14px;margin-bottom:4px;border:1px solid transparent;border-radius:9px;
+  background:transparent;color:var(--text);cursor:pointer;min-height:44px}
+.nav:hover{background:var(--panel2)}
+.nav::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;
+  background:transparent;transition:background .15s}
+.nav .idx{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-right:8px}
+.nav .lb{font-size:13.5px;font-weight:600;letter-spacing:.02em}
+.nav .sub{display:block;font-size:11px;color:var(--dim);margin:3px 0 0 26px}
+.nav[aria-current="page"]{background:var(--on);border-color:var(--accent-dim)}
+.nav[aria-current="page"]::before{background:var(--accent)}
+.nav[aria-current="page"] .lb{color:var(--accent)}
+.nav[aria-current="page"] .idx{color:#b58530}
+
+.railfoot{margin-top:auto;padding:14px 18px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9}
+.railfoot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--up);
+  margin-right:6px;vertical-align:1px;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){
+  .railfoot .dot{animation:none}
+  *{transition:none!important}
+}
+
+/* ---- 主区 ---- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 20px;
+  background:var(--panel);border-bottom:1px solid var(--line)}
+.topbar h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.topbar .crumb{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .spacer{flex:1}
+.clock{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.tool{padding:7px 13px;min-height:36px;border:1px solid var(--line);border-radius:8px;
+  background:var(--panel2);color:var(--muted);cursor:pointer;font-size:12px;white-space:nowrap}
+.tool:hover{color:var(--text);border-color:var(--accent)}
+.tool[disabled]{opacity:.35;cursor:default}
+.tool[disabled]:hover{color:var(--muted);border-color:var(--line)}
+
+.stage{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;overflow:auto;display:none}
+.view.on{display:block}
+.frameview{padding:0}
+.frameview iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+
+/* ---- 总览 ---- */
+.home{max-width:1240px;margin:0 auto;padding:34px 26px 40px}
+.hero{margin-bottom:26px}
+.hero .kicker{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.22em;
+  text-transform:uppercase;margin-bottom:10px}
+.hero h2{font-size:30px;font-weight:800;letter-spacing:.06em;margin:0;line-height:1.3}
+.hero h2 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);margin:10px 0 0;max-width:56em;line-height:1.8;font-size:13.5px}
+.hero .rule{height:1px;margin-top:20px;
+  background:linear-gradient(90deg,var(--accent) 0,var(--accent) 96px,var(--line) 96px,var(--line) 100%)}
+
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:760px){.cards{grid-template-columns:repeat(2,1fr)}
+  .card.wide{grid-column:1/-1}}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:18px 20px 16px;cursor:pointer;text-align:left;color:var(--text);
+  transition:border-color .15s, transform .15s;min-width:0}
+.card:hover{border-color:var(--accent-dim);transform:translateY(-2px)}
+/* 角标括号 */
+.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
+.card::before{top:-1px;left:-1px;border-top:2px solid var(--accent);border-left:2px solid var(--accent);
+  border-top-left-radius:12px}
+.card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent);
+  border-bottom-right-radius:12px}
+.card .row1{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.mkt{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  padding:2px 8px;border-radius:4px;border:1px solid}
+.mkt.hk{color:var(--accent);border-color:var(--accent-dim);background:rgba(245,166,35,.08)}
+.mkt.us{color:var(--blue);border-color:#2b5a7d;background:rgba(74,163,223,.08)}
+.card h3{font-size:16.5px;font-weight:700;margin:0;letter-spacing:.03em}
+.card .desc{color:var(--muted);font-size:12.5px;line-height:1.7;margin:8px 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stat{border:1px solid var(--line);background:var(--panel2);border-radius:7px;
+  padding:6px 11px;min-width:96px}
+.stat .k{font-size:10.5px;color:var(--dim);letter-spacing:.06em}
+.stat .v{font-size:16px;font-weight:700;margin-top:1px;font-family:var(--mono)}
+.stat .v.acc{color:var(--accent)} .stat .v.up{color:var(--up)} .stat .v.down{color:var(--down)}
+.engines{display:flex;flex-wrap:wrap;gap:5px}
+.eng{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:2px 9px;background:var(--panel2)}
+.eng b{color:var(--text);font-family:var(--mono);margin-left:4px}
+.card .go{position:absolute;top:16px;right:18px;font-family:var(--mono);font-size:11px;
+  color:var(--dim);letter-spacing:.08em}
+.card:hover .go{color:var(--accent)}
+.homefoot{margin-top:22px;font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9}
+
+/* ---- 移动端：侧栏收为顶部横排 ---- */
+@media (max-width:759px){
+  .shell{flex-direction:column}
+  .rail{width:100%;flex-direction:column;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{padding:12px 14px 10px}
+  .navgroup{padding:6px 8px;display:flex;overflow-x:auto;gap:6px}
+  .navgroup .gh{display:none}
+  .nav{width:auto;flex:0 0 auto;margin-bottom:0;padding:8px 12px;min-height:40px;border:1px solid var(--line)}
+  .nav .sub{display:none}
+  .nav::before{display:none}
+  .railfoot{display:none}
+  .home{padding:22px 14px 30px}
+  .hero h2{font-size:23px}
+  .clock{display:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===== 左侧导航 ===== -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="2.6" fill="#f5a623"/>
+          <circle cx="12" cy="12" r="7" stroke="#f5a623" stroke-width="1.4" opacity=".55"/>
+          <line x1="12" y1="12" x2="19" y2="5" stroke="#f5a623" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="t"><b>行情中樞</b><span>MARKET CONSOLE</span></div>
+    </div>
+
+    <nav class="navgroup" aria-label="主导航">
+      <div class="gh">// Dashboard</div>
+      <button class="nav" data-view="overview" aria-current="page">
+        <span class="idx">00</span><span class="lb">總覽</span>
+      </button>
+    </nav>
+    <nav class="navgroup" aria-label="掃描器">
+      <div class="gh">// Scanners 掃描器</div>
+      <button class="nav" data-view="hk-scanner">
+        <span class="idx">01</span><span class="lb">港股掃描</span>
+        <span class="sub">六大引擎 · 形態命中一覽</span>
+      </button>
+      <button class="nav" data-view="us-scanner">
+        <span class="idx">02</span><span class="lb">美股掃描</span>
+        <span class="sub">六大引擎 · 形態命中一覽</span>
+      </button>
+    </nav>
+    <nav class="navgroup" aria-label="簡報">
+      <div class="gh">// Briefings 簡報</div>
+      <button class="nav" data-view="hk-briefing">
+        <span class="idx">03</span><span class="lb">港股盤前簡報</span>
+        <span class="sub">隔夜外圍 · 夜期 · 開盤預測</span>
+      </button>
+      <button class="nav" data-view="hk-rotation">
+        <span class="idx">04</span><span class="lb">港股板塊輪動</span>
+        <span class="sub">核心板塊 · 北水資金</span>
+      </button>
+      <button class="nav" data-view="us-rotation">
+        <span class="idx">05</span><span class="lb">美股板塊輪動</span>
+        <span class="sub">市場狀態 · 資金態度</span>
+      </button>
+    </nav>
+
+    <div class="railfoot">
+      <div><span class="dot"></span>SYSTEM ONLINE</div>
+      <div>DATA AS OF 2026-12-07 ~ 09</div>
+    </div>
+  </aside>
+
+  <!-- ===== 主区 ===== -->
+  <div class="main">
+    <div class="topbar">
+      <h1 id="viewTitle">總覽</h1>
+      <span class="crumb" id="viewCrumb">~/overview</span>
+      <span class="spacer"></span>
+      <span class="clock num" id="clock">--:--:--</span>
+      <button class="tool" id="reloadBtn" disabled title="重新載入當前頁面">重新載入</button>
+      <button class="tool" id="newtabBtn" disabled title="在新視窗開啟當前頁面">新視窗開啟</button>
+    </div>
+
+    <div class="stage">
+      <!-- ===== 视图：总览 ===== -->
+      <section class="view on" id="view-overview" aria-label="總覽">
+        <div class="home">
+          <div class="hero">
+            <div class="kicker">// Market Scanner &amp; Briefing Hub</div>
+            <h2>五座終端，<em>一個入口</em></h2>
+            <p>港股與美股形態掃描、港股盤前簡報、每日板塊輪動簡報，全部在此同層切換，不必跳頁。點下方卡片或左側導航進入；數據基準日以各站最新掃描為準。</p>
+            <div class="rule"></div>
+          </div>
+
+          <div class="cards">
+            <button class="card" data-view="hk-scanner">
+              <span class="go">ENTER ↵</span>
+              <div class="row1"><span class="mkt hk">HK</span><h3>港股掃描</h3></div>
+              <p class="desc">六大引擎掃描港股全池：假突破／破底翻、回踩買點、VCP 杯柄、雙頂雙底回調、動量回調、底部橫盤。</p>
+              <div class="stats">
+                <div class="stat"><div class="k">掃描股票池</div><div class="v num">537</div></div>
+                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-07</div></div>
+                <div class="stat"><div class="k">K線個股</div><div class="v num">123</div></div>
+              </div>
+              <div class="engines">
+                <span class="eng">假突破/破底翻<b>37</b></span>
+                <span class="eng">回踩買點<b>90</b></span>
+                <span class="eng">VCP<b>1</b></span>
+                <span class="eng">雙頂雙底<b>36</b></span>
+                <span class="eng">動量<b>2</b></span>
+                <span class="eng">底部橫盤</span>
+              </div>
+            </button>
+
+            <button class="card" data-view="us-scanner">
+              <span class="go">ENTER ↵</span>
+              <div class="row1"><span class="mkt us">US</span><h3>美股掃描</h3></div>
+              <p class="desc">六大引擎掃描美股全池，另含底部橫盤突破觀測；命中個股附 K 線與關鍵價位。</p>
+              <div class="stats">
+                <div class="stat"><div class="k">掃描股票池</div><div class="v num">949</div></div>
+                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-07</div></div>
+                <div class="stat"><div class="k">K線個股</div><div class="v num">249</div></div>
+              </div>
+              <div class="engines">
+                <span class="eng">假突破/破底翻<b>102</b></span>
+                <span class="eng">回踩買點<b>145</b></span>
+                <span class="eng">VCP<b>6</b></span>
+                <span class="eng">雙頂雙底<b>53</b></span>
+                <span class="eng">動量<b>15</b></span>
+                <span class="eng">底部橫盤<b>13</b></span>
+              </div>
+            </button>
+
+            <button class="card wide" data-view="hk-briefing">
+              <span class="go">ENTER ↵</span>
+              <div class="row1"><span class="mkt hk">HK</span><h3>港股盤前簡報</h3></div>
+              <p class="desc">隔夜美股盤後與宏觀資產、恒指夜期與期指箱體、南向資金、牛熊街貨分布，給出下一交易日開盤預測與關鍵觀察點。</p>
+              <div class="stats">
+                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-09</div></div>
+                <div class="stat"><div class="k">恒指夜期</div><div class="v num">22,476</div></div>
+                <div class="stat"><div class="k">南向前日</div><div class="v num up">+98.3億</div></div>
+                <div class="stat"><div class="k">開盤箱體</div><div class="v num">22,299–22,587</div></div>
+              </div>
+              <div class="engines">
+                <span class="eng">基準情景<b>低開機率略高</b></span>
+                <span class="eng">反轉風險評分<b>2</b></span>
+                <span class="eng">震盪評分<b>2</b></span>
+                <span class="eng">街貨<b>熊佔優</b></span>
+              </div>
+            </button>
+
+            <button class="card" data-view="hk-rotation">
+              <span class="go">ENTER ↵</span>
+              <div class="row1"><span class="mkt hk">HK</span><h3>港股板塊輪動簡報</h3></div>
+              <p class="desc">核心板塊相對 2800.HK 強弱、北水南向資金流向、主題板塊領先梯隊每日更新。</p>
+              <div class="stats">
+                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-08</div></div>
+                <div class="stat"><div class="k">核心板塊</div><div class="v num">5升/6跌</div></div>
+                <div class="stat"><div class="k">北水當日</div><div class="v num down">-96.3億</div></div>
+              </div>
+              <div class="engines">
+                <span class="eng">領先<b>醫藥</b></span>
+                <span class="eng">主題<b>創新藥 / CXO</b></span>
+              </div>
+            </button>
+
+            <button class="card" data-view="us-rotation">
+              <span class="go">ENTER ↵</span>
+              <div class="row1"><span class="mkt us">US</span><h3>美股板塊輪動簡報</h3></div>
+              <p class="desc">市場狀態與資金態度判定、核心／主題板塊強弱排名、相對 SPY 資金流向。</p>
+              <div class="stats">
+                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-07</div></div>
+                <div class="stat"><div class="k">市場狀態</div><div class="v num down">普跌</div></div>
+                <div class="stat"><div class="k">核心板塊</div><div class="v num">1升/10跌</div></div>
+              </div>
+              <div class="engines">
+                <span class="eng">資金態度<b>謹慎防禦</b></span>
+                <span class="eng">連勝<b>數據中心 5日</b></span>
+              </div>
+            </button>
+          </div>
+
+          <div class="homefoot">
+            // 卡片數字取自各站最新快照：港股掃描 2026-12-07、美股掃描 2026-12-07、港股盤前簡報 2026-12-09、港股輪動 2026-12-08、美股輪動 2026-12-07<br>
+            // 各子頁以 iframe 同層載入，狀態彼此獨立；「新視窗開啟」可分開查看原站。
+          </div>
+        </div>
+      </section>
+      <!-- ===== 视图占位：四个 iframe 视图由 JS 按需创建 ===== -->
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+// USE_LIVE=false：用本機 pages/ 預覽；部署到 GitHub Pages 後改成 true，即改用下方 live 正式網址
+const USE_LIVE = false;
+const PAGES = {
+  "hk-scanner":  {title:"港股掃描",       src:"pages/hk-scanner/index.html",          live:"https://hkscanner.geminix.ccwu.cc/"},
+  "us-scanner":  {title:"美股掃描",       src:"pages/us-scanner/index.html",          live:"https://usscanner.geminix.ccwu.cc/"},
+  "hk-briefing": {title:"港股盤前簡報",   src:"pages/hk-briefing/index.html",         live:"https://ogtyik.github.io/morning-report-site/"},
+  "hk-rotation": {title:"港股板塊輪動簡報", src:"pages/港股板塊輪動簡報.html",           live:"https://hksector.geminix.ccwu.cc/"},
+  "us-rotation": {title:"美股板塊輪動簡報", src:"pages/美股板塊輪動簡報.html",           live:"https://ussector.geminix.ccwu.cc/"}
+};
+const pageUrl = p => USE_LIVE ? p.live : p.src;
+const loaded = {};   // 已创建的 iframe，保活不重载
+let current = "overview";
+
+function switchView(id){
+  current = id;
+  document.querySelectorAll(".nav").forEach(b=>{
+    if(b.dataset.view===id){ b.setAttribute("aria-current","page"); }
+    else{ b.removeAttribute("aria-current"); }
+  });
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+
+  const titleEl=document.getElementById("viewTitle");
+  const crumbEl=document.getElementById("viewCrumb");
+  const reloadBtn=document.getElementById("reloadBtn");
+  const newtabBtn=document.getElementById("newtabBtn");
+
+  if(id==="overview"){
+    document.getElementById("view-overview").classList.add("on");
+    titleEl.textContent="總覽"; crumbEl.textContent="~/overview";
+    reloadBtn.disabled=true; newtabBtn.disabled=true;
+  }else{
+    const p=PAGES[id];
+    let sec=document.getElementById("view-"+id);
+    if(!sec){
+      sec=document.createElement("section");
+      sec.className="view frameview"; sec.id="view-"+id;
+      sec.setAttribute("aria-label",p.title);
+      const f=document.createElement("iframe");
+      f.title=p.title; f.src=pageUrl(p);
+      sec.appendChild(f);
+      document.querySelector(".stage").appendChild(sec);
+      loaded[id]=f;
+    }
+    sec.classList.add("on");
+    titleEl.textContent=p.title; crumbEl.textContent="~/"+id;
+    reloadBtn.disabled=false; newtabBtn.disabled=false;
+  }
+  if(location.hash.slice(1)!==id) history.replaceState(null,"","#"+id);
+}
+
+document.querySelectorAll("[data-view]").forEach(el=>{
+  el.addEventListener("click",()=>switchView(el.dataset.view));
+});
+
+document.getElementById("reloadBtn").addEventListener("click",()=>{
+  const f=loaded[current]; if(f) f.src=f.src;
+});
+document.getElementById("newtabBtn").addEventListener("click",()=>{
+  const p=PAGES[current]; if(p) window.open(pageUrl(p),"_blank");
+});
+
+// 时钟
+function tick(){
+  const d=new Date();
+  const p=n=>String(n).padStart(2,"0");
+  document.getElementById("clock").textContent=
+    p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())+" HKT";
+}
+tick(); setInterval(tick,1000);
+
+// hash 路由：刷新后回到当前视图
+const h=location.hash.slice(1);
+if(h && (h==="overview"||PAGES[h])) switchView(h);
+</script>
+</body>
+</html>
