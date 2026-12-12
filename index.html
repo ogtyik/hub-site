@@ -134,6 +134,8 @@ button{font-family:inherit}
 .card .go{position:absolute;top:16px;right:18px;font-family:var(--mono);font-size:11px;
   color:var(--dim);letter-spacing:.08em}
 .card:hover .go{color:var(--accent)}
+.asof{margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.06em}
+.asof::before{content:"◈ ";color:var(--accent-dim)}
 .homefoot{margin-top:22px;font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9}
 
 /* ---- 移动端：侧栏收为顶部横排 ---- */
@@ -208,7 +210,7 @@ button{font-family:inherit}
 
     <div class="railfoot">
       <div><span class="dot"></span>SYSTEM ONLINE</div>
-      <div>DATA AS OF 2026-12-07 ~ 11</div>
+      <div>SIX CONSOLES · LIVE DATA</div>
     </div>
   </aside>
 
@@ -239,107 +241,47 @@ button{font-family:inherit}
               <span class="go">ENTER ↵</span>
               <div class="row1"><span class="mkt hk">HK</span><h3>港股掃描</h3></div>
               <p class="desc">六大引擎掃描港股全池：假突破／破底翻、回踩買點、VCP 杯柄、雙頂雙底回調、動量回調、底部橫盤。</p>
-              <div class="stats">
-                <div class="stat"><div class="k">掃描股票池</div><div class="v num">537</div></div>
-                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-07</div></div>
-                <div class="stat"><div class="k">K線個股</div><div class="v num">123</div></div>
-              </div>
-              <div class="engines">
-                <span class="eng">假突破/破底翻<b>37</b></span>
-                <span class="eng">回踩買點<b>90</b></span>
-                <span class="eng">VCP<b>1</b></span>
-                <span class="eng">雙頂雙底<b>36</b></span>
-                <span class="eng">動量<b>2</b></span>
-                <span class="eng">底部橫盤</span>
-              </div>
+              <div class="asof" data-asof hidden></div>
             </button>
 
             <button class="card" data-view="us-scanner">
               <span class="go">ENTER ↵</span>
               <div class="row1"><span class="mkt us">US</span><h3>美股掃描</h3></div>
               <p class="desc">六大引擎掃描美股全池，另含底部橫盤突破觀測；命中個股附 K 線與關鍵價位。</p>
-              <div class="stats">
-                <div class="stat"><div class="k">掃描股票池</div><div class="v num">949</div></div>
-                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-07</div></div>
-                <div class="stat"><div class="k">K線個股</div><div class="v num">249</div></div>
-              </div>
-              <div class="engines">
-                <span class="eng">假突破/破底翻<b>102</b></span>
-                <span class="eng">回踩買點<b>145</b></span>
-                <span class="eng">VCP<b>6</b></span>
-                <span class="eng">雙頂雙底<b>53</b></span>
-                <span class="eng">動量<b>15</b></span>
-                <span class="eng">底部橫盤<b>13</b></span>
-              </div>
+              <div class="asof" data-asof hidden></div>
             </button>
 
             <button class="card wide" data-view="hk-briefing">
               <span class="go">ENTER ↵</span>
               <div class="row1"><span class="mkt hk">HK</span><h3>港股盤前簡報</h3></div>
               <p class="desc">隔夜美股盤後與宏觀資產、恒指夜期與期指箱體、南向資金、牛熊街貨分布，給出下一交易日開盤預測與關鍵觀察點。</p>
-              <div class="stats">
-                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-09</div></div>
-                <div class="stat"><div class="k">恒指夜期</div><div class="v num">22,476</div></div>
-                <div class="stat"><div class="k">南向前日</div><div class="v num up">+98.3億</div></div>
-                <div class="stat"><div class="k">開盤箱體</div><div class="v num">22,299–22,587</div></div>
-              </div>
-              <div class="engines">
-                <span class="eng">基準情景<b>低開機率略高</b></span>
-                <span class="eng">反轉風險評分<b>2</b></span>
-                <span class="eng">震盪評分<b>2</b></span>
-                <span class="eng">街貨<b>熊佔優</b></span>
-              </div>
+              <div class="asof" data-asof hidden></div>
             </button>
 
             <button class="card" data-view="hk-rotation">
               <span class="go">ENTER ↵</span>
               <div class="row1"><span class="mkt hk">HK</span><h3>港股板塊輪動簡報</h3></div>
               <p class="desc">核心板塊相對 2800.HK 強弱、北水南向資金流向、主題板塊領先梯隊每日更新。</p>
-              <div class="stats">
-                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-08</div></div>
-                <div class="stat"><div class="k">核心板塊</div><div class="v num">5升/6跌</div></div>
-                <div class="stat"><div class="k">北水當日</div><div class="v num down">-96.3億</div></div>
-              </div>
-              <div class="engines">
-                <span class="eng">領先<b>醫藥</b></span>
-                <span class="eng">主題<b>創新藥 / CXO</b></span>
-              </div>
+              <div class="asof" data-asof hidden></div>
             </button>
 
             <button class="card" data-view="us-rotation">
               <span class="go">ENTER ↵</span>
               <div class="row1"><span class="mkt us">US</span><h3>美股板塊輪動簡報</h3></div>
               <p class="desc">市場狀態與資金態度判定、核心／主題板塊強弱排名、相對 SPY 資金流向。</p>
-              <div class="stats">
-                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-07</div></div>
-                <div class="stat"><div class="k">市場狀態</div><div class="v num down">普跌</div></div>
-                <div class="stat"><div class="k">核心板塊</div><div class="v num">1升/10跌</div></div>
-              </div>
-              <div class="engines">
-                <span class="eng">資金態度<b>謹慎防禦</b></span>
-                <span class="eng">連勝<b>數據中心 5日</b></span>
-              </div>
+              <div class="asof" data-asof hidden></div>
             </button>
 
             <button class="card wide" data-view="cn-rotation">
               <span class="go">ENTER ↵</span>
               <div class="row1"><span class="mkt cn">CN</span><h3>A股板塊輪動簡報</h3></div>
               <p class="desc">核心／主題板塊 ETF 相對滬深300強弱、北向資金成交額與持股變化、動量個股排名，每日更新。</p>
-              <div class="stats">
-                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-11</div></div>
-                <div class="stat"><div class="k">市場狀態</div><div class="v num up">擴散</div></div>
-                <div class="stat"><div class="k">核心板塊</div><div class="v num">7升/4跌</div></div>
-                <div class="stat"><div class="k">北向當日</div><div class="v num">+2,919億</div></div>
-              </div>
-              <div class="engines">
-                <span class="eng">領先<b>煤炭 / 家電</b></span>
-                <span class="eng">動量Top<b>石頭科技</b></span>
-              </div>
+              <div class="asof" data-asof hidden></div>
             </button>
           </div>
 
           <div class="homefoot">
-            // 卡片數字取自各站最新快照：港股掃描 2026-12-07、美股掃描 2026-12-07、港股盤前簡報 2026-12-09、港股輪動 2026-12-08、美股輪動 2026-12-07、A股輪動 2026-12-11<br>
+            // 卡片數據日期由各站頁面自動抓取；有 Access 登入保護嘅站無法自動抓取，日期會保持隱藏，唔會顯示過時數字<br>
             // 各子頁以 iframe 同層載入，狀態彼此獨立；「新視窗開啟」可分開查看原站。
           </div>
         </div>
@@ -364,6 +306,27 @@ const PAGES = {
 const pageUrl = p => USE_LIVE ? p.live : p.src;
 const loaded = {};   // 已创建的 iframe，保活不重载
 let current = "overview";
+
+// 自動抓取各站數據日期：抓得到先顯示，抓唔到（如 Access 保護站）就保持隱藏，唔展示過時數字
+// 並行抓取＋8 秒超時，避免單一站卡住拖慢全部
+async function refreshOne(id, url){
+  const el=document.querySelector('.card[data-view="'+id+'"] .asof');
+  if(!el) return;
+  const ctl=new AbortController();
+  const timer=setTimeout(()=>ctl.abort(),8000);
+  try{
+    const r=await fetch(url,{cache:"no-store",signal:ctl.signal});
+    if(!r.ok) return;
+    const t=await r.text();
+    const m=t.match(/20\d{2}-\d{2}-\d{2}/);
+    if(m){ el.textContent="數據日期 "+m[0]; el.hidden=false; }
+  }catch(e){ /* 保留隱藏 */ }
+  finally{ clearTimeout(timer); }
+}
+function refreshDates(){
+  Object.entries(PAGES).forEach(([id,p])=>refreshOne(id,p.live));
+}
+refreshDates();
 
 function switchView(id){
   current = id;
