@@ -118,6 +118,7 @@ button{font-family:inherit}
   padding:2px 8px;border-radius:4px;border:1px solid}
 .mkt.hk{color:var(--accent);border-color:var(--accent-dim);background:rgba(245,166,35,.08)}
 .mkt.us{color:var(--blue);border-color:#2b5a7d;background:rgba(74,163,223,.08)}
+.mkt.cn{color:#ef7a7a;border-color:#7d2b2b;background:rgba(224,82,82,.08)}
 .card h3{font-size:16.5px;font-weight:700;margin:0;letter-spacing:.03em}
 .card .desc{color:var(--muted);font-size:12.5px;line-height:1.7;margin:8px 0 12px}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -199,11 +200,15 @@ button{font-family:inherit}
         <span class="idx">05</span><span class="lb">美股板塊輪動</span>
         <span class="sub">市場狀態 · 資金態度</span>
       </button>
+      <button class="nav" data-view="cn-rotation">
+        <span class="idx">06</span><span class="lb">A股板塊輪動</span>
+        <span class="sub">核心板塊 · 北向資金</span>
+      </button>
     </nav>
 
     <div class="railfoot">
       <div><span class="dot"></span>SYSTEM ONLINE</div>
-      <div>DATA AS OF 2026-12-07 ~ 09</div>
+      <div>DATA AS OF 2026-12-07 ~ 11</div>
     </div>
   </aside>
 
@@ -224,8 +229,8 @@ button{font-family:inherit}
         <div class="home">
           <div class="hero">
             <div class="kicker">// Market Scanner &amp; Briefing Hub</div>
-            <h2>五座終端，<em>一個入口</em></h2>
-            <p>港股與美股形態掃描、港股盤前簡報、每日板塊輪動簡報，全部在此同層切換，不必跳頁。點下方卡片或左側導航進入；數據基準日以各站最新掃描為準。</p>
+            <h2>六座終端，<em>一個入口</em></h2>
+            <p>港股與美股形態掃描、港股盤前簡報、港美A每日板塊輪動簡報，全部在此同層切換，不必跳頁。點下方卡片或左側導航進入；數據基準日以各站最新掃描為準。</p>
             <div class="rule"></div>
           </div>
 
@@ -315,10 +320,26 @@ button{font-family:inherit}
                 <span class="eng">連勝<b>數據中心 5日</b></span>
               </div>
             </button>
+
+            <button class="card wide" data-view="cn-rotation">
+              <span class="go">ENTER ↵</span>
+              <div class="row1"><span class="mkt cn">CN</span><h3>A股板塊輪動簡報</h3></div>
+              <p class="desc">核心／主題板塊 ETF 相對滬深300強弱、北向資金成交額與持股變化、動量個股排名，每日更新。</p>
+              <div class="stats">
+                <div class="stat"><div class="k">基準日</div><div class="v num acc">12-11</div></div>
+                <div class="stat"><div class="k">市場狀態</div><div class="v num up">擴散</div></div>
+                <div class="stat"><div class="k">核心板塊</div><div class="v num">7升/4跌</div></div>
+                <div class="stat"><div class="k">北向當日</div><div class="v num">+2,919億</div></div>
+              </div>
+              <div class="engines">
+                <span class="eng">領先<b>煤炭 / 家電</b></span>
+                <span class="eng">動量Top<b>石頭科技</b></span>
+              </div>
+            </button>
           </div>
 
           <div class="homefoot">
-            // 卡片數字取自各站最新快照：港股掃描 2026-12-07、美股掃描 2026-12-07、港股盤前簡報 2026-12-09、港股輪動 2026-12-08、美股輪動 2026-12-07<br>
+            // 卡片數字取自各站最新快照：港股掃描 2026-12-07、美股掃描 2026-12-07、港股盤前簡報 2026-12-09、港股輪動 2026-12-08、美股輪動 2026-12-07、A股輪動 2026-12-11<br>
             // 各子頁以 iframe 同層載入，狀態彼此獨立；「新視窗開啟」可分開查看原站。
           </div>
         </div>
@@ -337,7 +358,8 @@ const PAGES = {
   "us-scanner":  {title:"美股掃描",       src:"pages/us-scanner/index.html",          live:"https://usscanner.geminix.ccwu.cc/"},
   "hk-briefing": {title:"港股盤前簡報",   src:"pages/hk-briefing/index.html",         live:"https://ogtyik.github.io/morning-report-site/"},
   "hk-rotation": {title:"港股板塊輪動簡報", src:"pages/港股板塊輪動簡報.html",           live:"https://hksector.geminix.ccwu.cc/"},
-  "us-rotation": {title:"美股板塊輪動簡報", src:"pages/美股板塊輪動簡報.html",           live:"https://ussector.geminix.ccwu.cc/"}
+  "us-rotation": {title:"美股板塊輪動簡報", src:"pages/美股板塊輪動簡報.html",           live:"https://ussector.geminix.ccwu.cc/"},
+  "cn-rotation": {title:"A股板塊輪動簡報", src:"pages/A股板塊輪動簡報.html",             live:"https://ogtyik.github.io/cn-sector-rotation-site/"}
 };
 const pageUrl = p => USE_LIVE ? p.live : p.src;
 const loaded = {};   // 已创建的 iframe，保活不重载
