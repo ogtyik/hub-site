@@ -229,6 +229,13 @@ button{font-family:inherit}
         <span class="idx">00</span><span class="lb">總覽</span>
       </button>
     </nav>
+    <nav class="navgroup" aria-label="市場寬度">
+      <div class="gh">// Breadth 全市場寬度</div>
+      <button class="nav" data-view="market-breadth">
+        <span class="idx">MB</span><span class="lb">全市場寬度</span>
+        <span class="sub">港股／美股／A股 · 站上長均線比例</span>
+      </button>
+    </nav>
     <nav class="navgroup" aria-label="掃描器">
       <div class="gh">// Scanners 掃描器</div>
       <button class="nav" data-view="hk-scanner">
@@ -262,7 +269,7 @@ button{font-family:inherit}
 
     <div class="railfoot">
       <div><span class="dot"></span>SYSTEM ONLINE</div>
-      <div>SIX CONSOLES · LIVE DATA</div>
+      <div>SEVEN CONSOLES · LIVE DATA</div>
     </div>
   </aside>
 
@@ -291,12 +298,19 @@ button{font-family:inherit}
         <div class="home">
           <div class="hero">
             <div class="kicker">// Market Scanner &amp; Briefing Hub</div>
-            <h2>六座終端，<em>一個入口</em></h2>
-            <p>港股與美股形態掃描、港股盤前簡報、港美A每日板塊輪動簡報，全部在此同層切換，不必跳頁。點下方卡片或左側導航進入；數據基準日以各站最新掃描為準。</p>
+            <h2>七座終端，<em>一個入口</em></h2>
+            <p>全市場寬度、港股與美股形態掃描、港股盤前簡報、港美A每日板塊輪動簡報，全部在此同層切換，不必跳頁。點下方卡片或左側導航進入；數據基準日以各站最新掃描為準。</p>
             <div class="rule"></div>
           </div>
 
           <div class="cards">
+            <button class="card wide" data-view="market-breadth">
+              <span class="go">ENTER ↵</span>
+              <div class="row1"><span class="mkt hk">HK</span><span class="mkt us">US</span><span class="mkt cn">CN</span><h3>全市場寬度</h3></div>
+              <p class="desc">港股、美股、A股全市場寬度：指數距長均線位置、站上 MA250／MA200 的股票比例與 20 日變化、全市場漲跌家數與樣本池，可按產業與個股下鑽看 K 線。</p>
+              <div class="asof" data-asof hidden></div>
+            </button>
+
             <button class="card" data-view="hk-scanner">
               <span class="go">ENTER ↵</span>
               <div class="row1"><span class="mkt hk">HK</span><h3>港股掃描</h3></div>
@@ -356,6 +370,7 @@ button{font-family:inherit}
 // USE_LIVE=false：用本機 pages/ 預覽；部署到 GitHub Pages 後改成 true，即改用下方 live 正式網址
 const USE_LIVE = true;
 const PAGES = {
+  "market-breadth": {title:"全市場寬度",   src:"pages/market-breadth.html",            live:"https://ogtyik.github.io/marketbrief-site/"},
   "hk-scanner":  {title:"港股掃描",       src:"pages/hk-scanner/index.html",          live:"https://hkscanner.geminix.ccwu.cc/"},
   "us-scanner":  {title:"美股掃描",       src:"pages/us-scanner/index.html",          live:"https://usscanner.geminix.ccwu.cc/"},
   "hk-briefing": {title:"港股盤前簡報",   src:"pages/hk-briefing/index.html",         live:"https://ogtyik.github.io/morning-report-site/"},
